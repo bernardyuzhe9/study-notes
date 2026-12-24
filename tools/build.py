@@ -58,6 +58,7 @@ def load_notes():
             s["local"] = f"{rel}/index.html#{s['id']}"
             s["online"] = (m.get("links", {}).get("visual", "") + "#" + s["id"]) if m.get("links", {}).get("visual") else ""
         m["key"] = f"{m['vendor']} {m['exam_code']}"
+        m["open"] = rel + "/index.html"
         notes.append(m)
     order = {"studying": 0, "booked": 1, "planned": 2, "paused": 3, "passed": 4}
     notes.sort(key=lambda n: (order.get(n.get("status", ""), 9), n["vendor"], n["exam_code"]))
@@ -142,6 +143,7 @@ def home(notes, today, online=False):
     if online:  # hosted copy: every "Open visual" link goes to the Claude page instead of a local file
         notes = json.loads(json.dumps(notes))
         for n in notes:
+            n["open"] = n.get("links", {}).get("visual") or f"{REPO}/{n['path']}/notes.md"
             for s in n["sections"]:
                 s["local"] = s["online"] or s["github"]
     data = json.dumps({"notes": notes, "topics": TOPICS, "today": today}, ensure_ascii=False).replace("</", "<\\/")

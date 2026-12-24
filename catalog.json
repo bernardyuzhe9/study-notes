@@ -122,7 +122,8 @@
    }
   ],
   "path": "certs/aws/aib-c01-ai-business-strategist",
-  "key": "AWS AIB-C01"
+  "key": "AWS AIB-C01",
+  "open": "certs/aws/aib-c01-ai-business-strategist/index.html"
  },
  {
   "title": "HCIE Cloud Service Solutions Architect (written exam)",
@@ -351,6 +352,7 @@
    }
   ],
   "path": "certs/huawei/h13-831-hcie-cloud-service-solutions-architect",
-  "key": "Huawei H13-831"
+  "key": "Huawei H13-831",
+  "open": "certs/huawei/h13-831-hcie-cloud-service-solutions-architect/index.html"
  }
 ]
