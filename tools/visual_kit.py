@@ -110,7 +110,7 @@ def build(C, out_html, out_md):
          f'<style>{css}</style></head><body>',
          '<a id="home-link" href="../../../">← All study notes</a>',
          f'<header><div class="in hero"><span class="pass">✓ Passed{(" · " + e(C["passed"])) if C.get("passed") else ""}</span>',
-         f'<h1>{e(C["title"])}, in pictures</h1><p>{rich(C["intro"])}</p>',
+         f'<h1>{e(C["title"])}</h1><p>{rich(C["intro"])}</p>',
          '<div class="fmt">' + ''.join(f'<div><b>{rich(a)}</b>{rich(b)}</div>' for a, b in C['facts']) + '</div></div></header>',
          '<div class="xbar"><span>Each section: pictures first, then a <b>deeper detail</b> panel. Flashcards, confused pairs and a quiz are at the end.</span><button class="btn" id="xall" type="button">Open all detail</button></div>',
          '<nav aria-label="Sections">' + ''.join(f'<a href="#{s["id"]}">{e(s["nav"])}</a>' for s in C['sections']) +
