@@ -2,6 +2,10 @@
 
 Visual revision notes for cloud and AI certifications. **2 notes · 17 topics** · index rebuilt 2026-12-24.
 
+### [Open the visual library](https://claude.ai/artifact/LT3yvdEDDqzEa51BHsrYzU)
+
+One link with search, filters, the topic map and every note's diagrams.
+
 ## Find anything in 10 seconds
 
 | You know… | Go to |

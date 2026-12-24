@@ -75,6 +75,7 @@ def readme(notes, today):
          "",
          f"Visual revision notes for cloud and AI certifications. **{len(notes)} notes · {len(used)} topics** · index rebuilt {today}.",
          "",
+         *( [f"### [Open the visual library]({CFG['library_url']})", "", "One link with search, filters, the topic map and every note's diagrams.", ""] if CFG.get("library_url") else [] ),
          "## Find anything in 10 seconds",
          "",
          "| You know… | Go to |",
@@ -135,7 +136,12 @@ def topics_md(notes):
     return "\n".join(L)
 
 
-def home(notes, today):
+def home(notes, today, online=False):
+    if online:  # hosted copy: every "Open visual" link goes to the Claude page instead of a local file
+        notes = json.loads(json.dumps(notes))
+        for n in notes:
+            for s in n["sections"]:
+                s["local"] = s["online"] or s["github"]
     data = json.dumps({"notes": notes, "topics": TOPICS, "today": today}, ensure_ascii=False).replace("</", "<\\/")
     tpl = (ROOT / "tools" / "home_template.html").read_text()
     return tpl.replace("/*DATA*/null", data)
@@ -148,6 +154,8 @@ def main():
     (ROOT / "README.md").write_text(readme(notes, today))
     (ROOT / "TOPICS.md").write_text(topics_md(notes))
     (ROOT / "index.html").write_text(home(notes, today))
+    (ROOT / "dist").mkdir(exist_ok=True)
+    (ROOT / "dist" / "library-online.html").write_text(home(notes, today, online=True))
     print(f"Indexed {len(notes)} notes, {sum(len(n['sections']) for n in notes)} sections.")
 
 
