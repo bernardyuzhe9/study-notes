@@ -41,7 +41,7 @@ const N=D.notes,T=D.topics;
 const COL={aws:'#c45a00',huawei:'#c7000b',azure:'#0067b8',google:'#1a73e8',anthropic:'#a3502a',togaf:'#4b3f9e',comptia:'#b4161b'};
 const col=v=>COL[v.toLowerCase()]||'#1240e0';
 const vendors=[...new Set(N.map(n=>n.vendor))];
-$('vendors').innerHTML=vendors.map(v=>`<div class="vg"><h2>${E(v)}</h2><div class="tiles">${N.filter(n=>n.vendor===v).map(n=>`<a class="t" style="--v:${col(v)}" href="${E(n.open)}"><div><div class="code">${E(n.exam_code)}</div><h3>${E(n.short||n.title)}</h3></div><div class="ft"><span class="st">${E(n.status)}${n.exam_date?' · '+E(n.exam_date):''}</span><span>Open notes →</span></div></a>`).join('')}</div></div>`).join('');
+$('vendors').innerHTML=vendors.map(v=>`<div class="vg"><h2>${E(v)}</h2><div class="tiles">${N.filter(n=>n.vendor===v).map(n=>`<a class="t" style="--v:${col(v)}" href="${E(n.open)}"><div><div class="code">${E(n.exam_code)}</div><h3>${E(n.short||n.title)}</h3></div><div class="ft"><span class="st">${n.status==='passed'?'✓ Passed':E(n.status[0].toUpperCase()+n.status.slice(1))}${n.exam_date?' · '+E(n.exam_date):''}</span><span>Open notes →</span></div></a>`).join('')}</div></div>`).join('');
 const S=[];N.forEach(n=>n.sections.forEach(s=>S.push({n,s,hay:(n.title+' '+n.exam_code+' '+s.title+' '+s.text).toLowerCase()})));
 const snip=(t,w)=>{const lt=t.toLowerCase();let i=Math.max(0,lt.indexOf(w[0]));const a=Math.max(0,i-60);let h=E(t.slice(a,a+200));w.forEach(x=>{h=h.replace(new RegExp('('+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')});return(a?'…':'')+h+'…'};
 function run(){const w=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);

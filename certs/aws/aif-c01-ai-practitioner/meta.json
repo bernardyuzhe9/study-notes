@@ -1,0 +1,131 @@
+{
+  "title": "AWS Certified AI Practitioner",
+  "short": "AWS AI Practitioner",
+  "vendor": "AWS",
+  "exam_code": "AIF-C01",
+  "level": "Foundational",
+  "status": "passed",
+  "exam_date": "Aug 2026",
+  "updated": "2026-12-24",
+  "summary": "AI/ML basics, metrics, generative AI and Bedrock customization, prompt engineering, AWS AI services, SageMaker, responsible AI and governance.",
+  "tags": [
+    "ai",
+    "ml",
+    "genai",
+    "bedrock",
+    "sagemaker",
+    "responsible-ai",
+    "prompt-engineering"
+  ],
+  "links": {},
+  "sources": [
+    "Stéphane Maarek AWS Certified AI Practitioner course slides (v21)"
+  ],
+  "sections": [
+    {
+      "id": "ml",
+      "title": "AI and ML fundamentals",
+      "md": "AI and ML fundamentals",
+      "topics": [
+        "fundamentals",
+        "data-ai"
+      ]
+    },
+    {
+      "id": "eval",
+      "title": "Model evaluation metrics",
+      "md": "Model evaluation metrics",
+      "topics": [
+        "data-ai",
+        "exam-practice"
+      ]
+    },
+    {
+      "id": "genai",
+      "title": "Generative AI concepts",
+      "md": "Generative AI concepts",
+      "topics": [
+        "fundamentals",
+        "data-ai"
+      ]
+    },
+    {
+      "id": "bedrock",
+      "title": "Amazon Bedrock and customizing FMs",
+      "md": "Amazon Bedrock",
+      "topics": [
+        "services",
+        "data-ai",
+        "cost"
+      ]
+    },
+    {
+      "id": "prompt",
+      "title": "Prompt engineering",
+      "md": "Prompt engineering",
+      "topics": [
+        "data-ai",
+        "security"
+      ]
+    },
+    {
+      "id": "services",
+      "title": "AWS managed AI services",
+      "md": "AWS managed AI services",
+      "topics": [
+        "services"
+      ]
+    },
+    {
+      "id": "sagemaker",
+      "title": "Amazon SageMaker AI",
+      "md": "Amazon SageMaker AI",
+      "topics": [
+        "services",
+        "data-ai",
+        "operations"
+      ]
+    },
+    {
+      "id": "rai",
+      "title": "Responsible AI",
+      "md": "Responsible AI",
+      "topics": [
+        "governance-risk"
+      ]
+    },
+    {
+      "id": "secgov",
+      "title": "Security, compliance and governance",
+      "md": "Security, compliance and governance",
+      "topics": [
+        "security",
+        "governance-risk"
+      ]
+    },
+    {
+      "id": "cards",
+      "title": "Flashcards",
+      "md": "Flashcards",
+      "topics": [
+        "exam-practice"
+      ]
+    },
+    {
+      "id": "pairs",
+      "title": "Confused pairs",
+      "md": "Confused pairs",
+      "topics": [
+        "exam-practice"
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "Quiz",
+      "md": "Self-test",
+      "topics": [
+        "exam-practice"
+      ]
+    }
+  ]
+}

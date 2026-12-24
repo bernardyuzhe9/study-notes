@@ -1,0 +1,149 @@
+{
+  "title": "HCIP-Cloud Service Solutions Architect",
+  "short": "HCIP Cloud Service Solutions Architect",
+  "vendor": "Huawei",
+  "exam_code": "H13-821",
+  "level": "Professional",
+  "status": "passed",
+  "exam_date": "Nov 2026",
+  "updated": "2026-12-24",
+  "summary": "Designing on Huawei Cloud: compute, network, storage, database and security planning; Kubernetes, CCE, CCI, microservices, O&M and AI/big data.",
+  "tags": [
+    "huawei-cloud",
+    "architecture",
+    "kubernetes",
+    "cce",
+    "taurusdb",
+    "security",
+    "cloud-native"
+  ],
+  "links": {},
+  "sources": [
+    "Huawei HCIP-Cloud Service Solutions Architect V3.5 training material"
+  ],
+  "sections": [
+    {
+      "id": "design",
+      "title": "Enterprise application architecture design",
+      "md": "Architecture design principles",
+      "topics": [
+        "architecture",
+        "availability-dr",
+        "cost"
+      ]
+    },
+    {
+      "id": "compute",
+      "title": "Compute service planning",
+      "md": "Compute service planning",
+      "topics": [
+        "services",
+        "scalability"
+      ]
+    },
+    {
+      "id": "net",
+      "title": "Networking service planning",
+      "md": "Networking service planning",
+      "topics": [
+        "architecture",
+        "security"
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "Storage service planning",
+      "md": "Storage service planning",
+      "topics": [
+        "services",
+        "availability-dr"
+      ]
+    },
+    {
+      "id": "db",
+      "title": "Database service planning",
+      "md": "Database service planning",
+      "topics": [
+        "services",
+        "availability-dr",
+        "migration"
+      ]
+    },
+    {
+      "id": "sec",
+      "title": "Cloud security service planning",
+      "md": "Cloud security planning",
+      "topics": [
+        "security",
+        "governance-risk"
+      ]
+    },
+    {
+      "id": "k8s",
+      "title": "Open-source container technologies",
+      "md": "Containers and Kubernetes",
+      "topics": [
+        "cloud-native"
+      ]
+    },
+    {
+      "id": "cn",
+      "title": "Cloud native services",
+      "md": "Cloud native services",
+      "topics": [
+        "cloud-native",
+        "services"
+      ]
+    },
+    {
+      "id": "app",
+      "title": "Cloud native application architecture",
+      "md": "Cloud native application architecture",
+      "topics": [
+        "cloud-native",
+        "operations"
+      ]
+    },
+    {
+      "id": "om",
+      "title": "Cloud-based O&M planning",
+      "md": "Cloud O&M planning",
+      "topics": [
+        "operations"
+      ]
+    },
+    {
+      "id": "innov",
+      "title": "Technological innovations and solutions",
+      "md": "AI, big data, IoT and integration",
+      "topics": [
+        "data-ai",
+        "industry"
+      ]
+    },
+    {
+      "id": "cards",
+      "title": "Flashcards",
+      "md": "Flashcards",
+      "topics": [
+        "exam-practice"
+      ]
+    },
+    {
+      "id": "pairs",
+      "title": "Confused pairs",
+      "md": "Confused pairs",
+      "topics": [
+        "exam-practice"
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "Quiz",
+      "md": "Self-test",
+      "topics": [
+        "exam-practice"
+      ]
+    }
+  ]
+}

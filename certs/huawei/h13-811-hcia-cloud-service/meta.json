@@ -1,0 +1,121 @@
+{
+  "title": "HCIA-Cloud Service",
+  "short": "HCIA Cloud Service",
+  "vendor": "Huawei",
+  "exam_code": "H13-811",
+  "level": "Associate",
+  "status": "passed",
+  "exam_date": "Oct 2026",
+  "updated": "2026-12-24",
+  "summary": "Huawei Cloud foundations: IAM, ECS, BMS, AS, VPC, ELB, NAT, VPN, EVS, OBS, SFS, CBR, O&M services, RDS, GaussDB and security services.",
+  "tags": [
+    "huawei-cloud",
+    "ecs",
+    "vpc",
+    "evs",
+    "obs",
+    "iam",
+    "rds"
+  ],
+  "links": {},
+  "sources": [
+    "Huawei HCIA-Cloud Service V3.5 training material"
+  ],
+  "sections": [
+    {
+      "id": "basics",
+      "title": "Cloud basics and Huawei Cloud",
+      "md": "Cloud basics and Huawei Cloud",
+      "topics": [
+        "fundamentals"
+      ]
+    },
+    {
+      "id": "iam",
+      "title": "Accounts, IAM and projects",
+      "md": "Accounts, IAM and projects",
+      "topics": [
+        "security",
+        "governance-risk"
+      ]
+    },
+    {
+      "id": "compute",
+      "title": "Compute services",
+      "md": "Compute services",
+      "topics": [
+        "services",
+        "scalability"
+      ]
+    },
+    {
+      "id": "net",
+      "title": "Network services",
+      "md": "Network services",
+      "topics": [
+        "architecture",
+        "security"
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "Storage services",
+      "md": "Storage services",
+      "topics": [
+        "services",
+        "availability-dr"
+      ]
+    },
+    {
+      "id": "om",
+      "title": "O&M services",
+      "md": "O&M services",
+      "topics": [
+        "operations"
+      ]
+    },
+    {
+      "id": "db",
+      "title": "Database services",
+      "md": "Database services",
+      "topics": [
+        "services",
+        "availability-dr"
+      ]
+    },
+    {
+      "id": "sec",
+      "title": "Security, CDN, AI and data",
+      "md": "Security, CDN, AI and data",
+      "topics": [
+        "security",
+        "data-ai",
+        "services"
+      ]
+    },
+    {
+      "id": "cards",
+      "title": "Flashcards",
+      "md": "Flashcards",
+      "topics": [
+        "exam-practice"
+      ]
+    },
+    {
+      "id": "pairs",
+      "title": "Confused pairs",
+      "md": "Confused pairs",
+      "topics": [
+        "exam-practice"
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "Quiz",
+      "md": "Self-test",
+      "topics": [
+        "exam-practice"
+      ]
+    }
+  ]
+}

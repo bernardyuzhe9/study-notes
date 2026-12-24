@@ -1,0 +1,152 @@
+{
+  "title": "AWS Certified Cloud Practitioner",
+  "short": "AWS Cloud Practitioner",
+  "vendor": "AWS",
+  "exam_code": "CLF-C02",
+  "level": "Foundational",
+  "status": "passed",
+  "exam_date": "Jul 2026",
+  "updated": "2026-12-24",
+  "summary": "Cloud concepts, global infrastructure, core services by job, shared responsibility and security services, pricing, billing and support.",
+  "tags": [
+    "cloud-basics",
+    "ec2",
+    "s3",
+    "iam",
+    "security",
+    "billing",
+    "well-architected"
+  ],
+  "links": {},
+  "sources": [
+    "Stéphane Maarek AWS Certified Cloud Practitioner course slides (v46)"
+  ],
+  "sections": [
+    {
+      "id": "concepts",
+      "title": "Cloud concepts",
+      "md": "Cloud concepts",
+      "topics": [
+        "fundamentals",
+        "strategy-value"
+      ]
+    },
+    {
+      "id": "global",
+      "title": "Global infrastructure",
+      "md": "Global infrastructure",
+      "topics": [
+        "architecture",
+        "availability-dr"
+      ]
+    },
+    {
+      "id": "iam",
+      "title": "Identity and access",
+      "md": "IAM and identity",
+      "topics": [
+        "security",
+        "governance-risk"
+      ]
+    },
+    {
+      "id": "compute",
+      "title": "Compute: EC2, containers, serverless",
+      "md": "Compute",
+      "topics": [
+        "services",
+        "cloud-native",
+        "cost"
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "Storage: EBS, EFS, S3",
+      "md": "Storage",
+      "topics": [
+        "services",
+        "availability-dr",
+        "cost"
+      ]
+    },
+    {
+      "id": "db",
+      "title": "Databases and analytics",
+      "md": "Databases and analytics",
+      "topics": [
+        "services",
+        "data-ai"
+      ]
+    },
+    {
+      "id": "net",
+      "title": "VPC and hybrid networking",
+      "md": "VPC and networking",
+      "topics": [
+        "architecture",
+        "security"
+      ]
+    },
+    {
+      "id": "sec",
+      "title": "Security and compliance",
+      "md": "Security and compliance",
+      "topics": [
+        "security",
+        "governance-risk"
+      ]
+    },
+    {
+      "id": "ops",
+      "title": "Deploy, integrate and monitor",
+      "md": "Deployment, integration and monitoring",
+      "topics": [
+        "operations",
+        "cloud-native"
+      ]
+    },
+    {
+      "id": "bill",
+      "title": "Accounts, billing and support",
+      "md": "Accounts, billing and support",
+      "topics": [
+        "cost",
+        "governance-risk"
+      ]
+    },
+    {
+      "id": "arch",
+      "title": "Well-Architected, CAF, migration and DR",
+      "md": "Well-Architected, CAF, migration and DR",
+      "topics": [
+        "architecture",
+        "migration",
+        "transformation"
+      ]
+    },
+    {
+      "id": "cards",
+      "title": "Flashcards",
+      "md": "Flashcards",
+      "topics": [
+        "exam-practice"
+      ]
+    },
+    {
+      "id": "pairs",
+      "title": "Confused pairs",
+      "md": "Confused pairs",
+      "topics": [
+        "exam-practice"
+      ]
+    },
+    {
+      "id": "quiz",
+      "title": "Quiz",
+      "md": "Self-test",
+      "topics": [
+        "exam-practice"
+      ]
+    }
+  ]
+}
