@@ -99,6 +99,7 @@ def build(C, out_html, out_md):
     css = CSS.replace('VZL', zl).replace('VZD', zd).replace('VCL', cl).replace('VCD', cd)
     H = [f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
          f'<title>{e(C["code"])} {e(C["title"])} notes</title>',
+         '<link rel="icon" href="../../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png"><meta name="theme-color" content="#2f5bff">',
          '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600&display=swap" rel="stylesheet">',
          f'<style>{css}</style></head><body>',
          '<a id="home-link" href="../../../">← All study notes</a>',

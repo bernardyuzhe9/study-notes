@@ -28,5 +28,5 @@ meta = {
 }
 (folder / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
 (folder / "notes.md").write_text(f"# {a.title} ({a.code.upper()}) notes\n\n## First section\n\n- …\n")
-(folder / "index.html").write_text("<!DOCTYPE html><title>" + a.title + "</title><body><a id=\"home-link\" href=\"../../../\">← All study notes</a><p>Visual notes go here.</p>")
+(folder / "index.html").write_text("<!DOCTYPE html><title>" + a.title + "</title><link rel=\"icon\" href=\"../../../icon.svg\" type=\"image/svg+xml\"><link rel=\"apple-touch-icon\" href=\"../../../apple-touch-icon.png\"><body><a id=\"home-link\" href=\"../../../\">← All study notes</a><p>Visual notes go here.</p>")
 print(f"Created {folder.relative_to(ROOT)}. Topics to choose from: tools/topics.json")
