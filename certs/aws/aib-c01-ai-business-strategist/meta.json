@@ -1,0 +1,26 @@
+{
+  "title": "AWS Certified AI Business Strategist",
+  "short": "AWS AI Business Strategist",
+  "vendor": "AWS",
+  "exam_code": "AIB-C01",
+  "level": "Specialty",
+  "status": "studying",
+  "exam_date": null,
+  "updated": "2026-12-21",
+  "summary": "Business judgment for AI: choosing rule, ML, GenAI or agent; business cases and ROI; responsible AI governance; scaling from pilot to company.",
+  "tags": ["ai", "genai", "business-case", "governance", "responsible-ai", "change-management"],
+  "links": {
+    "visual": "https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF",
+    "doc": "https://claude.ai/artifact/WdYpWzWzAxHBX3g74Rfb2c"
+  },
+  "sources": ["Stéphane Maarek AWS Certified AI Business Strategist course slides v3", "AWS AIB-C01 exam guide"],
+  "sections": [
+    {"id": "d1", "title": "AI fundamentals", "md": "Domain 1: AI fundamentals (24%)", "topics": ["fundamentals", "data-ai"]},
+    {"id": "d2", "title": "Strategy and business value", "md": "Domain 2: strategy and business value (28%)", "topics": ["strategy-value", "cost"]},
+    {"id": "d3", "title": "Governance and responsible AI", "md": "Domain 3: governance and responsible AI (24%)", "topics": ["governance-risk", "security"]},
+    {"id": "d4", "title": "Readiness and transformation", "md": "Domain 4: readiness and transformation (24%)", "topics": ["transformation"]},
+    {"id": "aws", "title": "AWS services cheat sheet", "md": "AWS services cheat sheet", "topics": ["services"]},
+    {"id": "pairs", "title": "Confused pairs", "md": "Confused pairs and wrong answers", "topics": ["exam-practice"]},
+    {"id": "quiz", "title": "Quiz", "md": "Self-test", "topics": ["exam-practice"]}
+  ]
+}

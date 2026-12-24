@@ -1,0 +1,33 @@
+{
+  "title": "HCIE Cloud Service Solutions Architect (written exam)",
+  "short": "HCIE Cloud Solutions Architect",
+  "vendor": "Huawei",
+  "exam_code": "H13-831",
+  "level": "Expert",
+  "status": "studying",
+  "exam_date": null,
+  "updated": "2026-12-21",
+  "summary": "Huawei Cloud architecture design across scalability, availability, performance, security and cost; the 4-phase, 17-step migration method and tools; O&M; AI and big data; finance and gaming practices.",
+  "tags": ["huawei-cloud", "architecture", "migration", "disaster-recovery", "big-data", "hcie"],
+  "links": {
+    "visual": "https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW"
+  },
+  "sources": ["HCIE-Cloud Service Solutions Architect V2.0 training material", "HCIE-Cloud Service Solutions Architect V2.0 change instructions"],
+  "sections": [
+    {"id": "base", "title": "Foundations and underlying tech", "md": "Foundations: why go to cloud, and what it runs on", "topics": ["fundamentals"]},
+    {"id": "design", "title": "Architecture design and 6R", "md": "Architecture design: five qualities, one decision each", "topics": ["architecture", "migration"]},
+    {"id": "scale", "title": "Scalability", "md": "Scalability: grow by adding, not by rebuilding", "topics": ["architecture", "scalability"]},
+    {"id": "ha", "title": "Availability and DR", "md": "Availability: decide how much loss and downtime is acceptable", "topics": ["availability-dr"]},
+    {"id": "perf", "title": "Performance", "md": "Performance: raise throughput, cut latency, layer by layer", "topics": ["performance"]},
+    {"id": "sec", "title": "Security", "md": "Security: shared duties, eleven areas, many layers", "topics": ["security", "governance-risk"]},
+    {"id": "cost", "title": "Cost", "md": "Cost: pick type, size and billing mode, then keep watching", "topics": ["cost"]},
+    {"id": "mig", "title": "Migration", "md": "Migration: four phases, seventeen steps, one tool per data type", "topics": ["migration"]},
+    {"id": "om", "title": "O&M", "md": "O&M: five services, five questions", "topics": ["operations"]},
+    {"id": "en", "title": "Enablement: cloud native, AI, big data", "md": "Enablement: cloud native, AI and data", "topics": ["data-ai", "cloud-native"]},
+    {"id": "ind", "title": "Industry practices", "md": "Industry practices: finance and gaming", "topics": ["industry"]},
+    {"id": "short", "title": "Short-answer drills", "md": "Short-answer drills", "topics": ["exam-practice"]},
+    {"id": "cards", "title": "Service flashcards", "md": "Services: read the need, name the service", "topics": ["services"]},
+    {"id": "pairs", "title": "Confused pairs", "md": "Pairs the exam likes to swap", "topics": ["exam-practice"]},
+    {"id": "quiz", "title": "Quiz", "md": "Quiz: spot the trap", "topics": ["exam-practice"]}
+  ]
+}

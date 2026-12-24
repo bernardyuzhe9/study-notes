@@ -1,0 +1,19 @@
+{
+  "fundamentals": "Fundamentals and core concepts",
+  "architecture": "Architecture design",
+  "scalability": "Scalability",
+  "availability-dr": "Availability, backup and DR",
+  "performance": "Performance",
+  "security": "Security",
+  "governance-risk": "Governance, risk and compliance",
+  "cost": "Cost and business value numbers",
+  "strategy-value": "Strategy and business cases",
+  "transformation": "Adoption, people and change",
+  "migration": "Migration",
+  "operations": "Operations and monitoring",
+  "data-ai": "Data, AI and analytics",
+  "cloud-native": "Containers and cloud native",
+  "industry": "Industry solutions",
+  "services": "Service cheat sheets",
+  "exam-practice": "Quizzes and exam practice"
+}
