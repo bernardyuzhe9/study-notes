@@ -1,6 +1,12 @@
 """Build a visual study-notes page (index.html) and notes.md from a content dict."""
 import html, json, re
 
+def _ic(C):
+    """Icon variant for a certification: huawei, aws, or the default blue."""
+    v = str(C.get("vendor", "") or C.get("code", "")).lower()
+    return "-huawei" if ("huawei" in v or v.startswith("h1")) else "-aws" if ("aws" in v or "-c0" in v) else ""
+
+
 def e(s): return html.escape(str(s), quote=True)
 def rich(s):
     """Escape, then allow **bold** and `code`."""
@@ -99,7 +105,7 @@ def build(C, out_html, out_md):
     css = CSS.replace('VZL', zl).replace('VZD', zd).replace('VCL', cl).replace('VCD', cd)
     H = [f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">',
          f'<title>{e(C["code"])} {e(C["title"])} notes</title>',
-         '<link rel="icon" href="../../../icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png"><meta name="theme-color" content="#2f5bff">',
+         f'<link rel="icon" href="../../../icon{_ic(C)}.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../../apple-touch-icon{_ic(C)}.png"><meta name="theme-color" content="{ {"-huawei": "#c7000b", "-aws": "#e2620b"}.get(_ic(C), "#2f5bff") }">',
          '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@600&display=swap" rel="stylesheet">',
          f'<style>{css}</style></head><body>',
          '<a id="home-link" href="../../../">← All study notes</a>',
