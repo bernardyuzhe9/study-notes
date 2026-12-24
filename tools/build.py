@@ -75,26 +75,28 @@ def readme(notes, today):
          "",
          f"Visual revision notes for cloud and AI certifications. **{len(notes)} notes · {len(used)} topics** · index rebuilt {today}.",
          "",
-         *( [f"### [Open the visual library]({CFG['library_url']})", "", "One link with search, filters, the topic map and every note's diagrams.", ""] if CFG.get("library_url") else [] ),
+         *( [f"### [Open the notes website]({CFG['pages_url']})", "", "Search, filters, the topic map and every note's diagrams, in your browser.", ""] if CFG.get("pages_url") else [] ),
+         *( [f"<sub>Private copy on Claude: [study notes library]({CFG['library_url']})</sub>", ""] if CFG.get("library_url") else [] ),
          "## Find anything in 10 seconds",
          "",
          "| You know… | Go to |",
          "| --- | --- |",
          "| the exam | [Certifications](#certifications) below |",
          "| the topic, not the exam | [Topic map](#topic-map): every cert's section on that topic, side by side |",
-         "| a word, e.g. `SDRS` or `RAG` | Press `/` on GitHub and search this repo, or open `index.html` and type it |",
+         "| a word, e.g. `SDRS` or `RAG` | Open the website and type it, or press `/` on GitHub to search this repo |",
          "",
          "## Certifications",
          "",
          "| Exam | Vendor | Status | Exam date | Open |",
          "| --- | --- | --- | --- | --- |"]
     for n in notes:
-        links = [f"[Text]({n['path']}/notes.md)", f"[Visual page]({n['path']}/index.html)"]
+        site = CFG.get("pages_url", "")
+        links = [f"[Visual]({site}{n['path']}/)" if site else f"[Visual page]({n['path']}/index.html)", f"[Text]({n['path']}/notes.md)"]
         if n.get("links", {}).get("visual"):
             links.append(f"[On Claude]({n['links']['visual']})")
         st = n.get("status", "planned")
         L.append(f"| **{n['exam_code']}** {n['title']}<br><sub>{n['summary']}</sub> | {n['vendor']} | {badge('status', st, STATUS_COLOR.get(st, 'lightgrey'))} | {n.get('exam_date') or '—'} | {' · '.join(links)} |")
-    L += ["", "`Visual page` shows HTML source on GitHub. To see the pictures, use **On Claude**, or download the repo and open the file.", "",
+    L += ["", "**Visual** opens the note as a web page with its diagrams.", "",
           "## Topic map", "", "Each cell jumps to that topic inside a note's text version.", ""]
     L.append("| Topic | " + " | ".join(n["exam_code"] for n in notes) + " |")
     L.append("| --- |" + " --- |" * len(notes))

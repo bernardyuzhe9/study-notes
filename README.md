@@ -2,9 +2,11 @@
 
 Visual revision notes for cloud and AI certifications. **2 notes · 17 topics** · index rebuilt 2026-12-24.
 
-### [Open the visual library](https://claude.ai/artifact/LT3yvdEDDqzEa51BHsrYzU)
+### [Open the notes website](https://bernardyuzhe9.github.io/study-notes/)
 
-One link with search, filters, the topic map and every note's diagrams.
+Search, filters, the topic map and every note's diagrams, in your browser.
+
+<sub>Private copy on Claude: [study notes library](https://claude.ai/artifact/LT3yvdEDDqzEa51BHsrYzU)</sub>
 
 ## Find anything in 10 seconds
 
@@ -12,16 +14,16 @@ One link with search, filters, the topic map and every note's diagrams.
 | --- | --- |
 | the exam | [Certifications](#certifications) below |
 | the topic, not the exam | [Topic map](#topic-map): every cert's section on that topic, side by side |
-| a word, e.g. `SDRS` or `RAG` | Press `/` on GitHub and search this repo, or open `index.html` and type it |
+| a word, e.g. `SDRS` or `RAG` | Open the website and type it, or press `/` on GitHub to search this repo |
 
 ## Certifications
 
 | Exam | Vendor | Status | Exam date | Open |
 | --- | --- | --- | --- | --- |
-| **AIB-C01** AWS Certified AI Business Strategist<br><sub>Business judgment for AI: choosing rule, ML, GenAI or agent; business cases and ROI; responsible AI governance; scaling from pilot to company.</sub> | AWS | ![status: studying](https://img.shields.io/badge/status-studying-orange) | — | [Text](certs/aws/aib-c01-ai-business-strategist/notes.md) · [Visual page](certs/aws/aib-c01-ai-business-strategist/index.html) · [On Claude](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF) |
-| **H13-831** HCIE Cloud Service Solutions Architect (written exam)<br><sub>Huawei Cloud architecture design across scalability, availability, performance, security and cost; the 4-phase, 17-step migration method and tools; O&M; AI and big data; finance and gaming practices.</sub> | Huawei | ![status: studying](https://img.shields.io/badge/status-studying-orange) | — | [Text](certs/huawei/h13-831-hcie-cloud-service-solutions-architect/notes.md) · [Visual page](certs/huawei/h13-831-hcie-cloud-service-solutions-architect/index.html) · [On Claude](https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW) |
+| **AIB-C01** AWS Certified AI Business Strategist<br><sub>Business judgment for AI: choosing rule, ML, GenAI or agent; business cases and ROI; responsible AI governance; scaling from pilot to company.</sub> | AWS | ![status: studying](https://img.shields.io/badge/status-studying-orange) | — | [Visual](https://bernardyuzhe9.github.io/study-notes/certs/aws/aib-c01-ai-business-strategist/) · [Text](certs/aws/aib-c01-ai-business-strategist/notes.md) · [On Claude](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF) |
+| **H13-831** HCIE Cloud Service Solutions Architect (written exam)<br><sub>Huawei Cloud architecture design across scalability, availability, performance, security and cost; the 4-phase, 17-step migration method and tools; O&M; AI and big data; finance and gaming practices.</sub> | Huawei | ![status: studying](https://img.shields.io/badge/status-studying-orange) | — | [Visual](https://bernardyuzhe9.github.io/study-notes/certs/huawei/h13-831-hcie-cloud-service-solutions-architect/) · [Text](certs/huawei/h13-831-hcie-cloud-service-solutions-architect/notes.md) · [On Claude](https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW) |
 
-`Visual page` shows HTML source on GitHub. To see the pictures, use **On Claude**, or download the repo and open the file.
+**Visual** opens the note as a web page with its diagrams.
 
 ## Topic map
 
