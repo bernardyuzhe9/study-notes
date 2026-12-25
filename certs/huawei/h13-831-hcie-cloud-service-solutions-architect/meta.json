@@ -6,11 +6,12 @@
   "level": "Expert",
   "status": "studying",
   "exam_date": null,
-  "updated": "2026-12-21",
+  "updated": "2026-12-25",
   "summary": "Huawei Cloud architecture design across scalability, availability, performance, security and cost; the 4-phase, 17-step migration method and tools; O&M; AI and big data; finance and gaming practices.",
   "tags": ["huawei-cloud", "architecture", "migration", "disaster-recovery", "big-data", "hcie"],
   "links": {
-    "visual": "https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW"
+    "visual": "https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW",
+    "practice": "https://claude.ai/artifact/QTopkbAcurciK5TiCbbwBg"
   },
   "sources": ["HCIE-Cloud Service Solutions Architect V2.0 training material", "HCIE-Cloud Service Solutions Architect V2.0 change instructions"],
   "sections": [

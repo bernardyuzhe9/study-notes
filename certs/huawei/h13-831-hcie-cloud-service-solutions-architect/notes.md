@@ -2245,6 +2245,8 @@ The written exam includes short-answer questions. These come from the course's o
 
 ## Quiz: spot the trap
 
+Full practice bank (private, only you can open it): [HCIE practice test](https://claude.ai/artifact/QTopkbAcurciK5TiCbbwBg). 738 questions in English, an explanation for every option, grouped by the sections above.
+
 Practice questions written from the course content, several based on its chapter quizzes. 0 of 32 answered
 
 - **1. Every server must move to the cloud for digital transformation. True?** True / False

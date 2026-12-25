@@ -95,6 +95,8 @@ def readme(notes, today):
         links = [f"[Visual]({site}{n['path']}/)" if site else f"[Visual page]({n['path']}/index.html)", f"[Text]({n['path']}/notes.md)"]
         if n.get("links", {}).get("visual"):
             links.append(f"[On Claude]({n['links']['visual']})")
+        if n.get("links", {}).get("practice"):
+            links.append(f"[Practice test]({n['links']['practice']})")
         st = n.get("status", "planned")
         L.append(f"| **{n['exam_code']}** {n['title']}<br><sub>{n['summary']}</sub> | {n['vendor']} | {badge('status', st, STATUS_COLOR.get(st, 'lightgrey'))} | {n.get('exam_date') or '—'} | {' · '.join(links)} |")
     L += ["", "**Visual** opens the note as a web page with its diagrams.", "",
