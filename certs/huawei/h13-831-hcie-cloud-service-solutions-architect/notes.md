@@ -275,6 +275,56 @@ Enterprise design (1%) and underlying technologies (10%). Short, but they feed e
 - Login, order, pay, ship
 - Users, logins, order latency, page views
 
+
+### From the practice bank: compute picks, QingTian, edge, network basics
+
+What the practice questions test in this area, written as facts.
+
+#### Pick the compute by the need
+
+- **Dedicated Host (DeH)**: Reuse BYOL licences tied to physical sockets or cores; physical isolation. ECSs on a DeH cost nothing extra.
+- **Bare Metal Server (BMS)**: Oracle RAC, critical custom databases from physical servers, nested virtualisation (ECS cannot run VMs inside).
+- **Compute-plus C6/C7**: High packet rate (millions of PPS) for game front ends and latency-sensitive traffic.
+- **GPU G-series**: Rendering and graphics; GPU P-series for AI training.
+- **FPGA FP1**: Gene sequencing, low-latency ML, finance, compression and video codecs. Not for 3D rendering.
+- **Burstable T6**: Cheap dev and test boxes; never Redis or production databases.
+
+#### QingTian facts the exam checks
+
+- **Offloads**: Storage, network and security move to the QingTian card. Orchestration is not offloaded.
+- **Two parts**: Smart Cloud Brain = control plane (scheduling). Offload and acceleration happen in the data plane, not the brain.
+- **Moving instances**: KVM instances can change to QingTian; XEN cannot convert directly. Install the right drivers first.
+- **One pool**: VMs, bare metal and containers share one resource pool; x86, Kunpeng and Ascend choices.
+
+#### Edge options
+
+| | Who runs it | Best for |
+| --- | --- | --- |
+| **IEC (Intelligent EdgeCloud)** | Huawei: a remote AZ in metro hotspots | High traffic plus low latency: live video, cloud gaming |
+| **IES (Intelligent EdgeSite)** | Huawei delivers, installs, runs and upgrades it on your premises | Same services as the region, data stays local |
+| **IEF (EdgeFabric)** | You, managed from the cloud | Apps on edge devices and IoT boxes |
+
+#### Why edge computing grows
+
+- **Low latency**: Process next to the business.
+- **Massive data**: Filter locally, save bandwidth.
+- **Local autonomy**: Keeps working offline.
+- **Privacy**: Sensitive data stays on site.
+
+#### Network basics that trip people up
+
+- **A VPC is**: A private CIDR + at least one subnet + a route table. No "switch" object.
+- **EIP binds to**: ECS, BMS, NAT gateway and ELB.
+- **Peering rules**: Same region only, not transitive, no overlapping CIDRs. Same-account peering needs no acceptance; cross-account does.
+- **Two VPCs, same region**: Cheapest link is VPC peering (free), not VPN, Cloud Connect or EIPs.
+
+#### Numbers to remember
+
+- **99.975%**: single ECS SLA
+- **9 nines**: RDS data reliability (three replicas)
+- **30 days**: default LTS log retention
+- **CNCF**: Huawei: founding member, China's first platinum
+
 ## Architecture design: five qualities, one decision each
 
 The largest share: 25% of the written exam. Questions test which service and pattern fits each quality.
@@ -344,6 +394,53 @@ The largest share: 25% of the written exam. Questions test which service and pat
 - Solution, checks, monitoring
 - Cost
 - Design, reduction, sensible bandwidth
+
+
+### From the practice bank: 5W1H, styles, service models, 6R, grey release
+
+What the practice questions test in this area, written as facts.
+
+#### 5W1H done right
+
+- **Why**: The business goal: stability, security, cost.
+- **Who**: Users, staff, partners.
+- **What**: The systems and data in scope. 5W1H has WHAT, never WHICH.
+- **Where**: The target platform, not the old data centre.
+- **When**: Deadline.
+- **How**: Approach and tools.
+
+#### Monolith, SOA, microservices
+
+| | Integration | Watch for |
+| --- | --- | --- |
+| **Monolith** | Everything in one deployable | Tightly coupled; one change redeploys all; hard to scale one module |
+| **SOA** | ESB: protocol conversion, data mapping, message monitoring | ESB does not monitor microservice state |
+| **Microservices** | Lightweight HTTP, registry and discovery | Two-pizza teams; not a silver bullet |
+| **Service mesh** | Sidecar proxies, language-neutral | The way to bring PHP or other non-Java apps into governance |
+
+#### Pick the service model
+
+- **IaaS**: You must control memory, databases, app servers and your own recovery design; strict regulators.
+- **PaaS / SaaS**: Small team, tight budget, need to launch fast.
+- **Feasibility checks**: Technology, strategy, TCO, risk.
+
+#### 6R in one line each
+
+- **Rehost**: Same architecture and code; only server specs change.
+- **Replatform**: Small code changes to fit a new platform.
+- **Rearchitect**: Rebuild as cloud-native microservices.
+- **Repurchase**: Swap the software for another product.
+- **Retire**: Switch it off; keep data backups only.
+- **Retain**: Leave it where it is for now. Not "migrate with tools".
+
+#### Grey release with ASM
+
+**Add** grey version → **Check** it is online (instances) → **Set** canary policy → **Confirm** grey version is healthy → **Switch** to the grey version → **Retire** old version
+
+#### Design methods
+
+- **Event storming**: Add commands and past events to domain events to find bounded contexts (DDD).
+- **UML class diagram**: Static structure only; sequence or activity diagrams show behaviour.
 
 ## Scalability: grow by adding, not by rebuilding
 
@@ -507,6 +604,63 @@ The largest share: 25% of the written exam. Questions test which service and pat
 - S
 - S
 - S
+
+
+### From the practice bank: AKF, Auto Scaling, ELB, Kubernetes scaling, storage limits
+
+What the practice questions test in this area, written as facts.
+
+#### AKF cube as the bank uses it
+
+| | Means | Example |
+| --- | --- | --- |
+| **X axis** | Clone identical copies | More instances behind ELB; read replicas |
+| **Y axis** | Split by function | Pull the passenger service out of a ride-hailing app |
+| **Z axis** | Split data by key or region | Shards per region; the bank also files table splitting here |
+
+#### Auto Scaling build order
+
+**Image** IMS image of the app → **ELB** listener + backend group → **AS configuration** image + flavor → **AS group** ELB health checks → **Policy** add, then set parameters
+
+#### AS policy types
+
+| | Use when | Trap |
+| --- | --- | --- |
+| **Alarm (metric)** | Unpredictable spikes: new game launch, trending news | Scheduled policies cannot catch surprises |
+| **Scheduled / periodic** | Known peaks: 8 pm shows, monthly events | A CPU condition is not periodic |
+| **Manual flavor change** | Rarely | Needs a stop; too slow for spikes |
+
+#### ELB facts
+
+- **Long connections**: Use weighted least connections.
+- **Sticky sessions**: Source IP, load-balancer cookie, application cookie. Never MAC address.
+- **Uneven load, equal weights**: Usually sticky sessions.
+- **On-premises backends**: Dedicated ELB with cross-VPC (IP) backends over Direct Connect.
+- **Cannot reach backend**: Backend config, listener access control, security group rules. Not the algorithm.
+- **With AS**: AS can only attach an existing ELB in the same VPC.
+
+#### Containers scale in two layers
+
+- **HPA**: Adds Pods by metrics.
+- **Cluster Autoscaler**: Adds nodes when new Pods are Pending (not Running), removes idle ones.
+- **Big daily swings**: LoadBalancer Service + autoscaler, not ClusterIP or NodePort.
+- **CCE Turbo**: ELB ingress passes straight to containers.
+
+#### Storage growth
+
+| | Grow | Shrink |
+| --- | --- | --- |
+| **OBS** | Unlimited, add buckets any time | n/a |
+| **SFS** | Online | Online |
+| **EVS** | Online | Never |
+| **GaussDB(for MySQL)** | Up to 128 TB, 1 primary + up to 15 replicas | n/a |
+
+#### Governance under load
+
+- **Degradation**: Switch off non-core features to keep ordering and payment alive.
+- **Circuit breaking**: Stop calling a failing dependency.
+- **Rate limiting**: Cap incoming requests.
+- **Fault tolerance**: Retries and fallbacks.
 
 ## Availability: decide how much loss and downtime is acceptable
 
@@ -715,6 +869,61 @@ The largest share: 25% of the written exam. Questions test which service and pat
 - Geo-redundant
 - DNS failover; pre-deploy compute and databases in the DR region; OBS cross-region replication for data
 
+
+### From the practice bank: RPO/RTO maths, SDRS rules, DR modes, two-site three-centre
+
+What the practice questions test in this area, written as facts.
+
+#### Worked example
+
+- **00:00**: outage starts
+- **03:00**: service back → RTO 3 h
+- **09:00 day before**: last backup → RPO 15 h
+- **4 h**: allowed downtime is a target, not the RTO
+
+#### Capacity for RTO 0
+
+- **Need 6 servers**: Use 3 AZs × 3. Lose one AZ and 6 remain, with only 50% overhead.
+- **2 AZs × 3**: Fails: one AZ loss leaves 3.
+- **2 AZs × 6**: Works but 100% overhead.
+
+#### SDRS rules
+
+- **Scope**: Cross-AZ only, synchronous, RPO 0. Not cross-region.
+- **Protects**: ECS with EVS, DeH, DeC, full-stack dedicated cloud dual-AZ. Some flavors are not supported.
+- **Drills**: Wait for 100% sync; drill VPC ACLs, custom routes and enterprise projects are not copied.
+- **Cost**: DR servers stay stopped until failover.
+
+#### Backup vs DR
+
+| | Backup (CBR) | DR (SDRS, DRS) |
+| --- | --- | --- |
+| **Purpose** | Restore old versions after mistakes, viruses, bad updates | Keep the business running |
+| **Speed** | Hours | Minutes |
+| **Distance** | Usually same data centre | Far apart |
+| **Survives deleting the server** | Backups yes; snapshots no | Yes |
+
+#### DR modes, cheapest to strongest
+
+**Database DR** DB replicated, no apps at DR → **Cold standby** apps installed, servers off → **Hot standby** servers on, no traffic → **App active-active** both serve, DB writes one side → **Full active-active** two-way DB sync
+
+#### HA vs DR
+
+| | HA | DR |
+| --- | --- | --- |
+| **Where** | Local or same city | Remote, often 800 km+ |
+| **How** | Clusters, shared storage | Replication |
+| **RPO / RTO** | ≈0 / seconds | >0 / hours |
+
+#### Two-site, three-centre recipe
+
+- **Same city**: RDS primary/standby across AZs.
+- **Other region**: DRS replicates the database.
+- **Files, logs, backups**: OBS cross-region replication (not CBR, not VBS).
+- **Traffic**: DNS 100% production; on disaster promote the DR database, then DNS 0/100. DR site can serve read-only and analytics.
+- **Single pair**: A virtual IP floats between active and standby.
+- **Physical-host HA**: ECS group with anti-affinity.
+
 ## Performance: raise throughput, cut latency, layer by layer
 
 ### Fix the request path from the front
@@ -823,6 +1032,57 @@ The largest share: 25% of the written exam. Questions test which service and pat
 - → DCS Redis
 - One DB
 - → RDS + replicas + proxy + sharding
+
+
+### From the practice bank: caching, slow databases, CDN, DWS, load testing
+
+What the practice questions test in this area, written as facts.
+
+#### Slow database, mostly reads
+
+- **Works**: Read replicas, DCS cache, bigger instance, tune slow SQL in DAS, add indexes.
+- **Does not help**: Primary/standby: the standby does not serve reads.
+- **Isolate analytics**: Proxy with read weights: primary 0, replicas >0.
+
+#### DCS instance types
+
+| | Pick when | Note |
+| --- | --- | --- |
+| **Single-node** | Dev/test | No HA |
+| **Master/standby** | Small cache that must be highly available | Default choice |
+| **Cluster** | Large capacity and throughput | More cost |
+
+#### CDN request path
+
+**1** browser asks local DNS → **2** local DNS asks authoritative DNS → **4** CNAME to CDN returned → **3** request goes to CDN → **7** CDN picks fastest node → **5** user gets its IP → **6** browser fetches from node
+
+#### CDN facts
+
+- **Must configure**: Add the acceleration domain and its CNAME.
+- **URL signing checks**: Parameters present, time window, MD5 hash. Referer checks are a separate feature.
+- **Whole-site acceleration**: Static from edge; dynamic back to origin on the best route.
+- **Origins**: OBS for downloads and game updates; CDN traffic is cheaper than OBS egress.
+
+#### GaussDB(DWS)
+
+- **Architecture**: MPP, shared-nothing.
+- **CN**: Takes requests, splits and schedules work, returns results.
+- **DN**: Stores data (row and column) and runs pieces.
+- **Drivers**: JDBC and ODBC.
+
+#### Load-test thresholds
+
+- **< 85%**: peak CPU
+- **< 85%**: peak memory
+- **< 80%**: peak disk I/O
+- **TP99**: slowest time for 99% of requests
+
+#### Test types
+
+- **Ramp-up**: One transaction, rising load.
+- **Mixed**: Many transactions together.
+- **Full-link**: End-to-end path.
+- **Long run**: Bank calls watching metrics over a long run "stress testing".
 
 ## Security: shared duties, eleven areas, many layers
 
@@ -1003,6 +1263,51 @@ The largest share: 25% of the written exam. Questions test which service and pat
 - Game company
 - AAD, WAF, scans, KMS, bastion, DBSS
 
+
+### From the practice bank: which service for which threat, DEW, leaked keys
+
+What the practice questions test in this area, written as facts.
+
+#### Threat → service
+
+| | Use | Not |
+| --- | --- | --- |
+| **SYN/UDP/ACK floods, bandwidth spikes** | Anti-DDoS / Advanced Anti-DDoS (TOA module shows real client IPs) | CFW |
+| **CC attacks, crawlers, 0-day virtual patch, minimum TLS** | WAF | HSS |
+| **Ransomware, intrusion on servers** | HSS | WAF |
+| **Find vulnerabilities** | VSS (plus HSS for hosts) | WAF |
+| **Unified posture and alarms** | SA / SecMaster | CTS |
+| **No in-house experts** | MDR (managed detection and response) | MTD |
+| **Physical isolation** | DeH, DCC, DSS | IAM |
+
+#### DEW: three scenarios
+
+**Storage encryption** KMS (OBS, EVS, IMS) → **App encryption by API** Dedicated HSM → **Key login to hosts** KPS key pairs
+
+#### Leaked access key
+
+**Delete or rotate** the key now → **Check CTS** in every region → **Remove** unknown resources
+
+#### Compliance and access
+
+- **Level 3 helpers**: HSS, DBSS audit, CBH.
+- **Remote admins**: VPN + CBH; one security group per subsystem.
+- **Least privilege**: Never give everyone admin; rotate passwords when staff change.
+- **Shared duty**: You own security groups, apps and data; Huawei owns hardware.
+- **Rules apply**: Security group changes take effect immediately, no reboot.
+
+#### XSS types
+
+- **Stored**: Payload saved on the site hits every visitor.
+- **Reflected**: Bounced back from one request.
+- **DOM-based**: Happens in client-side script.
+
+#### OBS protection
+
+- **Anti-leech**: Referer whitelist and blacklist.
+- **No Internet path**: VPC endpoint to OBS.
+- **Storage**: Erasure coding, MD5 checks, server-side encryption.
+
 ## Cost: pick type, size and billing mode, then keep watching
 
 ### Match the billing mode to how long you need it
@@ -1164,6 +1469,46 @@ The largest share: 25% of the written exam. Questions test which service and pat
 - Track by team and product
 - Optimize over time
 - Review billing modes
+
+
+### From the practice bank: spot, bandwidth, OBS, EVS, CAPEX/OPEX
+
+What the practice questions test in this area, written as facts.
+
+#### Spot instances
+
+| | Good for | Bad for |
+| --- | --- | --- |
+| **Workload** | Batch, rendering, offline jobs, stateless web | Enterprise apps, core databases, steady portals |
+| **Limits** | Big discount | Can be reclaimed; no flavor change, no billing conversion, no image at reclaim |
+
+#### Bandwidth
+
+- **Short spike on yearly bandwidth**: Buy a bandwidth add-on package.
+- **Low average, rare bursts**: Bill by traffic.
+- **Many ECSs going out**: NAT gateway SNAT shares one EIP.
+- **NAT sizes (SNAT connections)**: Small 10k, medium 50k, large 200k, extra-large 1M.
+
+#### OBS and disks
+
+- **Free**: Inbound upload traffic.
+- **Old data**: Lifecycle rule to Archive after a year.
+- **Downloads**: Put CDN in front; cheaper and faster than OBS egress.
+- **EVS at lowest cost**: General Purpose SSD usually meets mid-range IOPS and throughput targets.
+
+#### CAPEX vs OPEX
+
+| | CAPEX | OPEX |
+| --- | --- | --- |
+| **Is** | Capital spending up front | Ongoing running cost |
+| **Examples** | Design, construction, hardware | Maintenance contracts, pay-per-use, power |
+
+#### Cost tools
+
+- **Cost Center**: Cost analysis, optimisation, reports, forecasts.
+- **Cost tags**: Allocate cost per project.
+- **DLI**: Pay per job ends idle-cluster cost.
+- **DeH**: Fixed cost; ECSs on it free.
 
 ## Migration: four phases, seventeen steps, one tool per data type
 
@@ -1562,6 +1907,79 @@ The largest share: 25% of the written exam. Questions test which service and pat
 - Private cloud → Huawei Cloud
 - SMS for servers; overloaded OA and HR systems fixed
 
+
+### From the practice bank: SMS, DRS, UGO, CDM, OMS, DES details and traps
+
+What the practice questions test in this area, written as facts.
+
+#### SMS ports on the target
+
+| | Windows | Linux |
+| --- | --- | --- |
+| **Open** | 8899, 8900, 22 | 8900, 22 |
+
+#### SMS facts
+
+- **Agent**: Runs on the source server, not the target.
+- **Level**: Windows: block level, used blocks only. Linux: block or file (file is more compatible).
+- **Sources**: Physical x86, VMware, private clouds, AWS, even ECS to ECS. Not MIPS.
+- **Changes**: Drivers and startup items. Keeps login method and password (key stays key).
+- **Errors**: SMS.3205 = source file system not supported. NFS shares are not migrated.
+- **Network breaks**: Resumes from the breakpoint; tasks can be paused.
+
+#### Time estimate
+
+- **500 GB**: at 20 Mbit/s
+- **≈ 55 h**: raw transfer
+- **≈ 27 h**: with ~50% compression (bank answer)
+
+#### DRS vs UGO
+
+| | DRS | UGO |
+| --- | --- | --- |
+| **Does** | Moves data online: full, incremental, full + incremental; sync; DR | Assesses and converts schemas and SQL |
+| **Granularity** | Down to tables | Objects |
+| **Heterogeneous** | Oracle → RDS MySQL or PostgreSQL | Uses a VPC endpoint to reach the source |
+| **Tip** | Use a dedicated migration account; end the task after cutover | Run the assessment before the migration task |
+
+#### Fallback after cutover
+
+- **Reverse sync**: B → A incremental, or B → C full + incremental.
+- **DR task**: Switch a DRS DR task to the reverse direction.
+- **Do not**: Run full B → A over a database that already has the data.
+
+#### CDM
+
+- **For**: Batch big-data moves: Hadoop to DWS or MRS.
+- **Hidden sources**: Agent in the source network pulls data.
+- **Safety**: Transaction mode rolls back; dirty data archived; isolated instances; no data stored.
+- **Not**: Stored procedures, triggers, views.
+
+#### OMS
+
+- **Sources**: Other clouds' object storage, or a list of public HTTP/HTTPS URLs.
+- **Copies**: Latest object versions only; never deletes or locks the source; does not sync deletions.
+- **Overwrites when**: Size or encryption differs.
+- **Keep service up**: OBS back-to-source while migrating.
+
+#### Offline and NAS paths
+
+| | Use | When |
+| --- | --- | --- |
+| **DES disks** | Your own disks shipped | Tens of TB |
+| **DES Teleport** | Huawei appliance | Hundreds of TB to PB |
+| **CSG / obsutil / rclone** | Copy NAS or folders into OBS | Regular archiving |
+
+#### Project flow
+
+**Survey** sources, versions, data → **Assess** risks, dependencies → **Design** solution, runbook → **Migrate** resources → **Cut over** off-peak, rollback ready
+
+#### Other migrations
+
+- **Containers**: Harbor replicates to SWR; Velero backs up objects and volumes; image-sync tools for many images.
+- **Overlapping IPs**: Private NAT or KYON, not re-addressing.
+- **Oracle → PostgreSQL**: Each Oracle user schema becomes a schema in one database; split packages.
+
 ## O&M: five services, five questions
 
 11% of the written exam. Ask which question you need answered, then pick the service.
@@ -1638,6 +2056,55 @@ The largest share: 25% of the written exam. Questions test which service and pat
 - missing metrics
 - Tune
 - thresholds by load
+
+
+### From the practice bank: Cloud Eye, AOM, APM, LTS, CTS facts
+
+What the practice questions test in this area, written as facts.
+
+#### Cloud Eye
+
+- **No Agent**: Out-of-band metrics only (e.g. network in/out).
+- **Agent faulty**: No heartbeat for about 3 minutes.
+- **Agent shows not installed**: Fix the clock: point NTP at Huawei Cloud.
+- **Website probes**: HTTP/HTTPS, TCP, PING. Not SSH.
+- **Aggregation**: Max, min, average, sum, variance.
+- **Alerts**: Cloud Eye + SMN for email and SMS.
+
+#### AOM
+
+- **ICAgent**: Automatic on CCE nodes, manual on ECS/BMS; works on other clouds too.
+- **Logs**: Provided by LTS.
+- **Workload looks abnormal**: Old ICAgent or node clock skew.
+- **Model mapping**: ECS = host.
+
+#### APM
+
+- **Probes**: Java bytecode, non-intrusive. Does not support C.
+- **Counts instances**: Not databases or external HTTP calls it observes.
+- **Apdex**: Close to 1 = healthy; grey = not called.
+- **Topology**: Click a faulty node to see failed traces and parameters.
+
+#### APM latency maths (A → B → C)
+
+- **Ta**: A overall
+- **Ta − Tb1 − Tb2 − Tc**: A own time
+- **Tb1 + Tb2 + Tc**: B overall
+- **Tb1 + Tb2**: B own time
+
+#### LTS
+
+- **Units**: Log group holds log streams; transfer is set per stream.
+- **Transfer**: To OBS or DIS; needs OBS permissions; does not delete logs.
+- **Transfer fails**: Bucket policy wrong or bucket deleted.
+- **No logs**: ICAgent missing, wrong path, path already used by AOM.
+
+#### CTS
+
+- **Who created the ECS**: Find the createServer event.
+- **Console history**: Recent 7 days; transfer to OBS to keep more.
+- **Bucket class**: Standard, not Archive.
+- **Key operations**: Notify through SMN.
 
 ## Enablement: cloud native, AI and data
 
@@ -1858,6 +2325,60 @@ The largest share: 25% of the written exam. Questions test which service and pat
 - 2020
 - 300M+ in production
 
+
+### From the practice bank: Kubernetes objects, Docker, big data components, AI services
+
+What the practice questions test in this area, written as facts.
+
+#### Kubernetes objects
+
+| | Does | Trap |
+| --- | --- | --- |
+| **Pod** | Smallest unit; can hold several containers | Short-lived; stays on its node until deleted |
+| **Deployment** | Creates a ReplicaSet, which creates Pods | Not the Service definition |
+| **StatefulSet** | Stable names and headless Service DNS | Use for databases |
+| **DaemonSet** | One Pod per node: monitoring agents | Not recreated elsewhere |
+| **Job / CronJob** | Run to completion / on schedule | Never Tomcat |
+| **Service / Ingress** | Stable access / HTTP routing | Ingress needs a controller |
+
+#### Probes and rollouts
+
+- **Liveness**: Restarts a hung container (JVM alive, app dead).
+- **Readiness**: Stops traffic only.
+- **Rolling update**: maxSurge and maxUnavailable can't both be 0.
+- **Recreate**: Faster when downtime is fine.
+
+#### Docker and CCE
+
+- **Isolation**: Namespaces isolate; cgroups limit. Set limits.
+- **Images**: docker build makes them; docker save only exports.
+- **Kernel**: Containers share the host kernel.
+- **SWR pull secret**: default/default-secret.
+- **Hibernation**: Stops master billing; stop nodes yourself.
+- **CCI**: Serverless, Kata containers on a hypervisor.
+
+#### Big data stack
+
+**Collect** Flume, Kafka, DIS → **Store** HDFS, HBase, OBS → **Compute** MapReduce, Spark, Flink, Storm → **Analyse** Hive, MLlib, DLI → **Schedule** Yarn
+
+#### Pick the data service
+
+- **Full-text, fuzzy search**: CSS.
+- **Millisecond lookups on PB**: HBase / CloudTable.
+- **Relationships, fraud**: GES.
+- **Serverless SQL/Spark/Flink**: DLI (not Storm).
+- **Real-time streams**: DIS; parallel readers; keeps data 24 h–7 days.
+- **HDFS**: One writer per file, blocks, bad for many small files.
+
+#### AI services
+
+- **ModelArts**: Team, intelligent and manual labelling; data in OBS; console, API or SDK.
+- **ModelArts Pro**: Industry suites built on ModelArts.
+- **HiLens**: Skills on edge devices; external IP cameras supported.
+- **OCR**: One image per call: ID card front + back = 2 calls.
+- **Knowledge graph**: Entities, relationships, attributes.
+- **ROMA Connect**: FDI data, APIC APIs (needs EIP from outside), MQS messages, LINK devices.
+
 ## Industry practices: finance and gaming
 
 16% of the written exam. Both scenarios reuse the five design qualities.
@@ -2028,6 +2549,57 @@ The largest share: 25% of the written exam. Questions test which service and pat
 - real-time pipeline
 - DLI, DWS
 - analyze
+
+
+### From the practice bank: government cloud, insurance options, gaming patterns
+
+What the practice questions test in this area, written as facts.
+
+#### Government cloud models
+
+| | Strength | Fits |
+| --- | --- | --- |
+| **Government builds** | Most control | Well-funded cities |
+| **Rent carrier public cloud** | Cheapest | Portals, no sensitive data |
+| **Rent carrier dedicated cloud** | Security, fast start, joint O&M | Limited budget, sensitive data |
+| **Joint build, instalments** | Low upfront cost | Spread spending |
+
+#### Government isolation
+
+- **VLAN**: Layer 2.
+- **VRF**: Layer 3 per tenant.
+- **Firewall VSYS**: Per tenant control.
+- **Logical platforms**: Data apps, sharing and exchange, basic shared, unified management.
+
+#### Insurance cloud options
+
+| | What is dedicated | Cost |
+| --- | --- | --- |
+| **Financial zone** | Shared within a compliant zone | Lowest |
+| **Dedicated resources** | Compute (DCC/BMS) and storage (DSS, DESS) | Middle |
+| **Full-stack dedicated** | Everything, control plane too | Highest |
+
+#### Insurance must-knows
+
+- **New insurer**: Financial zone + security consulting + full security products; never single AZ.
+- **Hybrid hosting**: Old devices hosted, ManageOne manages all pools.
+- **Marketing**: Big data for agents, precision and cross-selling.
+
+#### Gaming patterns
+
+- **Updates**: OBS origin + CDN.
+- **Data**: Redis leaderboards and chat; document DB for player data; MySQL-compatible for accounts.
+- **Overseas players**: Cloud Connect to the game region.
+- **Floods**: Advanced Anti-DDoS.
+- **Client testing**: Cloud Phone instead of emulators.
+- **Images**: SWR pipeline, not Docker Hub.
+
+#### Game scaling triggers
+
+| | Periodic | Metric |
+| --- | --- | --- |
+| **Use for** | Known events and daily peaks | Launch surges, unknown spikes |
+| **Example** | Add instances 12:00 on event day | Add when CPU/memory > 70% |
 
 ## Short-answer drills
 
