@@ -4,8 +4,8 @@ Same topic, different exams: compare how each vendor frames it.
 
 ## Fundamentals and core concepts
 
-- **AWS AIB-C01** · [AI fundamentals](certs/aws/aib-c01-ai-business-strategist/notes.md#domain-1-ai-fundamentals-24) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#d1)
 - **Huawei H13-831** · [Foundations and underlying tech](certs/huawei/h13-831-hcie-cloud-service-solutions-architect/notes.md#foundations-why-go-to-cloud-and-what-it-runs-on) · [visual](https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW#base)
+- **AWS AIB-C01** · [AI fundamentals](certs/aws/aib-c01-ai-business-strategist/notes.md#domain-1-ai-fundamentals-24) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#d1)
 - **AWS AIF-C01** · [AI and ML fundamentals](certs/aws/aif-c01-ai-practitioner/notes.md#ai-and-ml-fundamentals)
 - **AWS AIF-C01** · [Generative AI concepts](certs/aws/aif-c01-ai-practitioner/notes.md#generative-ai-concepts)
 - **AWS CLF-C02** · [Cloud concepts](certs/aws/clf-c02-cloud-practitioner/notes.md#cloud-concepts)
@@ -45,8 +45,8 @@ Same topic, different exams: compare how each vendor frames it.
 
 ## Security
 
-- **AWS AIB-C01** · [Governance and responsible AI](certs/aws/aib-c01-ai-business-strategist/notes.md#domain-3-governance-and-responsible-ai-24) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#d3)
 - **Huawei H13-831** · [Security](certs/huawei/h13-831-hcie-cloud-service-solutions-architect/notes.md#security-shared-duties-eleven-areas-many-layers) · [visual](https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW#sec)
+- **AWS AIB-C01** · [Governance and responsible AI](certs/aws/aib-c01-ai-business-strategist/notes.md#domain-3-governance-and-responsible-ai-24) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#d3)
 - **AWS AIF-C01** · [Prompt engineering](certs/aws/aif-c01-ai-practitioner/notes.md#prompt-engineering)
 - **AWS AIF-C01** · [Security, compliance and governance](certs/aws/aif-c01-ai-practitioner/notes.md#security-compliance-and-governance)
 - **AWS CLF-C02** · [Identity and access](certs/aws/clf-c02-cloud-practitioner/notes.md#iam-and-identity)
@@ -60,8 +60,8 @@ Same topic, different exams: compare how each vendor frames it.
 
 ## Governance, risk and compliance
 
-- **AWS AIB-C01** · [Governance and responsible AI](certs/aws/aib-c01-ai-business-strategist/notes.md#domain-3-governance-and-responsible-ai-24) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#d3)
 - **Huawei H13-831** · [Security](certs/huawei/h13-831-hcie-cloud-service-solutions-architect/notes.md#security-shared-duties-eleven-areas-many-layers) · [visual](https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW#sec)
+- **AWS AIB-C01** · [Governance and responsible AI](certs/aws/aib-c01-ai-business-strategist/notes.md#domain-3-governance-and-responsible-ai-24) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#d3)
 - **AWS AIF-C01** · [Responsible AI](certs/aws/aif-c01-ai-practitioner/notes.md#responsible-ai)
 - **AWS AIF-C01** · [Security, compliance and governance](certs/aws/aif-c01-ai-practitioner/notes.md#security-compliance-and-governance)
 - **AWS CLF-C02** · [Identity and access](certs/aws/clf-c02-cloud-practitioner/notes.md#iam-and-identity)
@@ -72,8 +72,8 @@ Same topic, different exams: compare how each vendor frames it.
 
 ## Cost and business value numbers
 
-- **AWS AIB-C01** · [Strategy and business value](certs/aws/aib-c01-ai-business-strategist/notes.md#domain-2-strategy-and-business-value-28) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#d2)
 - **Huawei H13-831** · [Cost](certs/huawei/h13-831-hcie-cloud-service-solutions-architect/notes.md#cost-pick-type-size-and-billing-mode-then-keep-watching) · [visual](https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW#cost)
+- **AWS AIB-C01** · [Strategy and business value](certs/aws/aib-c01-ai-business-strategist/notes.md#domain-2-strategy-and-business-value-28) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#d2)
 - **AWS AIF-C01** · [Amazon Bedrock and customizing FMs](certs/aws/aif-c01-ai-practitioner/notes.md#amazon-bedrock)
 - **AWS CLF-C02** · [Compute: EC2, containers, serverless](certs/aws/clf-c02-cloud-practitioner/notes.md#compute)
 - **AWS CLF-C02** · [Storage: EBS, EFS, S3](certs/aws/clf-c02-cloud-practitioner/notes.md#storage)
@@ -108,8 +108,8 @@ Same topic, different exams: compare how each vendor frames it.
 
 ## Data, AI and analytics
 
-- **AWS AIB-C01** · [AI fundamentals](certs/aws/aib-c01-ai-business-strategist/notes.md#domain-1-ai-fundamentals-24) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#d1)
 - **Huawei H13-831** · [Enablement: cloud native, AI, big data](certs/huawei/h13-831-hcie-cloud-service-solutions-architect/notes.md#enablement-cloud-native-ai-and-data) · [visual](https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW#en)
+- **AWS AIB-C01** · [AI fundamentals](certs/aws/aib-c01-ai-business-strategist/notes.md#domain-1-ai-fundamentals-24) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#d1)
 - **AWS AIF-C01** · [AI and ML fundamentals](certs/aws/aif-c01-ai-practitioner/notes.md#ai-and-ml-fundamentals)
 - **AWS AIF-C01** · [Model evaluation metrics](certs/aws/aif-c01-ai-practitioner/notes.md#model-evaluation-metrics)
 - **AWS AIF-C01** · [Generative AI concepts](certs/aws/aif-c01-ai-practitioner/notes.md#generative-ai-concepts)
@@ -136,8 +136,8 @@ Same topic, different exams: compare how each vendor frames it.
 
 ## Service cheat sheets
 
-- **AWS AIB-C01** · [AWS services cheat sheet](certs/aws/aib-c01-ai-business-strategist/notes.md#aws-services-cheat-sheet) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#aws)
 - **Huawei H13-831** · [Service flashcards](certs/huawei/h13-831-hcie-cloud-service-solutions-architect/notes.md#services-read-the-need-name-the-service) · [visual](https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW#cards)
+- **AWS AIB-C01** · [AWS services cheat sheet](certs/aws/aib-c01-ai-business-strategist/notes.md#aws-services-cheat-sheet) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#aws)
 - **AWS AIF-C01** · [Amazon Bedrock and customizing FMs](certs/aws/aif-c01-ai-practitioner/notes.md#amazon-bedrock)
 - **AWS AIF-C01** · [AWS managed AI services](certs/aws/aif-c01-ai-practitioner/notes.md#aws-managed-ai-services)
 - **AWS AIF-C01** · [Amazon SageMaker AI](certs/aws/aif-c01-ai-practitioner/notes.md#amazon-sagemaker-ai)
@@ -155,11 +155,11 @@ Same topic, different exams: compare how each vendor frames it.
 
 ## Quizzes and exam practice
 
-- **AWS AIB-C01** · [Confused pairs](certs/aws/aib-c01-ai-business-strategist/notes.md#confused-pairs-and-wrong-answers) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#pairs)
-- **AWS AIB-C01** · [Quiz](certs/aws/aib-c01-ai-business-strategist/notes.md#self-test) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#quiz)
 - **Huawei H13-831** · [Short-answer drills](certs/huawei/h13-831-hcie-cloud-service-solutions-architect/notes.md#short-answer-drills) · [visual](https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW#short)
 - **Huawei H13-831** · [Confused pairs](certs/huawei/h13-831-hcie-cloud-service-solutions-architect/notes.md#pairs-the-exam-likes-to-swap) · [visual](https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW#pairs)
 - **Huawei H13-831** · [Quiz](certs/huawei/h13-831-hcie-cloud-service-solutions-architect/notes.md#quiz-spot-the-trap) · [visual](https://claude.ai/artifact/ES7CWaNZWiUtHbDj1cLiQW#quiz)
+- **AWS AIB-C01** · [Confused pairs](certs/aws/aib-c01-ai-business-strategist/notes.md#confused-pairs-and-wrong-answers) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#pairs)
+- **AWS AIB-C01** · [Quiz](certs/aws/aib-c01-ai-business-strategist/notes.md#self-test) · [visual](https://claude.ai/artifact/De1Xj2fWkFrGBHVFxDLzzF#quiz)
 - **AWS AIF-C01** · [Model evaluation metrics](certs/aws/aif-c01-ai-practitioner/notes.md#model-evaluation-metrics)
 - **AWS AIF-C01** · [Flashcards](certs/aws/aif-c01-ai-practitioner/notes.md#flashcards)
 - **AWS AIF-C01** · [Confused pairs](certs/aws/aif-c01-ai-practitioner/notes.md#confused-pairs)

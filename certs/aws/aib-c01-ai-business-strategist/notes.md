@@ -1,5 +1,7 @@
 # AIB-C01 exam revision notes
 
+Status: passed (Dec 2026). Visual page: index.html in this folder.
+
 Dec 18, 2026 · study notes
 
 ## Exam facts and question method
